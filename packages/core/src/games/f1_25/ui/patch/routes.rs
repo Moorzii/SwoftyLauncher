@@ -297,7 +297,7 @@ pub fn clone_route_groups(data: &[u8], clones: &[RouteClone], screens: &[String]
 /// A home tile fires its route in fe_home's group, so a ui.route needs a route of that name in fe_home: the
 /// same steps as mod_menu (close fe_home, migrate to the options flow, open the screen). Back from the screen
 /// then returns to the main menu the way ADDON SETTINGS' Back does, instead of to the screen's anchor.
-fn home_route_for(gs: &mut Vec<Node>, c: &RouteClone) -> Result<()> {
+fn home_route_for(gs: &mut [Node], c: &RouteClone) -> Result<()> {
     let mut open = mod_menu_route(gs)?;
     set_str(open.o_mut()?, "Id", &c.id)?;
     replace_strings(&mut open, &|v| (v == HOME).then(|| c.opens.clone()));
